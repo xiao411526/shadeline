@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<meta name="description" content="ShadeLine is an offline-first heatwave planning tool that matches residents to accessible cooling centers and optimizes emergency cooling investments.">
+<title>ShadeLine — Heatwave Response Planner</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+ <a class="brand" href="./" aria-label="ShadeLine home"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-3 7-9 10-9 16a9 9 0 0 0 18 0c0-6-6-9-9-16Z"/><path d="M10 21c4-1 7-5 9-9"/></svg></span><span>ShadeLine<small>COMMUNITY HEAT RESPONSE</small></span></a>
+ <div class="header-actions">
+  <span id="connection" class="status"><i></i>Local processing</span>
+  <button id="undo" class="btn ghost" title="Undo last change" disabled>↶ Undo</button>
+  <button id="help" class="btn ghost">How it works</button>
+  <button id="save" class="btn">Save scenario</button>
+  <button id="report" class="btn primary">Export action plan ↗</button>
+ </div>
+</header>
+<main id="main">
+ <section class="intro">
+  <div><div class="eyebrow"><span class="dot"></span> CLIMATE RESILIENCE WORKBENCH</div>
+  <h1>Get people to cool places.<br><em>Before the heat peaks.</em></h1>
+  <p>Plan cooling access across neighborhoods, test disruptions, and direct limited resources to the people most at risk.</p></div>
+  <div class="scenario-panel">
+   <div class="panel-label"><span>CHOOSE A SCENARIO</span><span id="dataBadge">SYNTHETIC DEMO DATA</span></div>
+   <div class="presets" id="presets"></div>
+   <p class="muted small" id="scenarioNote"></p>
+  </div>
+ </section>
+
+ <section class="metrics" id="metrics" aria-label="Current plan summary"></section>
+
+ <section class="workspace">
+  <div class="card mapcard">
+   <div class="cardhead">
+    <div><div class="eyebrow">DISTRICT OVERVIEW</div><h2 id="mapTitle">Westbridge district</h2></div>
+    <div class="map-tools">
+     <div class="segmented" id="mapMode">
+      <button data-mode="heat" class="active">Heat index</button><button data-mode="unmet">Unmet need</button>
+     </div>
+     <select id="routeMode" aria-label="Routes displayed"><option value="selected">Selected routes</option><option value="all">All routes</option><option value="none">Hide routes</option></select>
+    </div>
+   </div>
+   <div class="mapwrap"><svg id="map" viewBox="0 0 1000 600" role="group" aria-label="Interactive district map. Select neighborhoods to inspect allocations, cooling centers to open or close them, and streets to simulate closures."></svg>
+    <div class="map-north" aria-hidden="true">N<span>↑</span></div>
+   </div>
+   <div class="legend" id="legend"></div>
+   <div class="timeline">
+    <div class="timeline-head"><div><strong>24-hour outlook</strong><span class="muted small" id="peakLabel"></span></div><div class="time-actions"><button id="play" class="btn smallbtn">▶ Play day</button><output id="hourLabel" for="hour">15:00</output></div></div>
+    <div id="chart" class="chart" aria-label="Hourly cooling demand and allocated capacity"></div>
+    <input id="hour" type="range" min="0" max="23" step="1" aria-label="Time of day">
+    <div class="ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+   </div>
+  </div>
+
+  <aside class="controls">
+   <div class="card">
+    <div class="cardhead"><div><div class="eyebrow">SIMULATION</div><h2>Scenario controls</h2></div><button id="reset" class="textbtn">Reset all</button></div>
+    <div class="cardbody">
+     <div class="weatherbox" id="weatherbox"></div>
+     <label class="control"><span>Temperature adjustment <b id="offsetVal"></b></span><input type="range" id="offset" min="-8" max="10" step="1"></label>
+     <label class="control"><span>Humidity adjustment <b id="humidityVal"></b></span><input type="range" id="humidity" min="-20" max="30" step="1"></label>
+     <hr>
+     <label class="field">Allocation policy
+      <select id="policy"><option value="equity">Vulnerable residents first</option><option value="coverage">Maximum overall coverage</option></select>
+     </label>
+     <p class="hint" id="policyHint"></p>
+     <label class="control"><span>Vulnerable residents’ travel limit <b id="vlimVal"></b></span><input type="range" id="vulnerableLimit" min="5" max="45" step="1"></label>
+     <label class="control"><span>Other residents’ travel limit <b id="glimVal"></b></span><input type="range" id="generalLimit" min="5" max="60" step="1"></label>
+     <label class="toggle"><span><b>Enable accessible shuttles</b><small>Offer rides up to 2.5 km when walking is too far</small></span><input type="checkbox" id="shuttle"></label>
+    </div>
+   </div>
+   <div class="card comparison">
+    <div class="cardhead"><div><div class="eyebrow">BENCHMARK</div><h2>Optimized vs. nearest-first</h2></div></div>
+    <div class="cardbody" id="comparison"></div>
+   </div>
+  </aside>
+ </section>
+
+ <section class="card details">
+  <nav class="tabs" role="tablist" aria-label="Planning details">
+   <button role="tab" data-tab="allocations" aria-selected="true">Neighborhood assignments</button>
+   <button role="tab" data-tab="centers" aria-selected="false">Cooling centers</button>
+   <button role="tab" data-tab="invest" aria-selected="false">Investment planner</button>
+   <button role="tab" data-tab="data" aria-selected="false">Data &amp; import</button>
+  </nav>
+  <div id="tabcontent" class="tabcontent" role="tabpanel"></div>
+ </section>
+
+ <section class="insights" id="insights"></section>
+ <footer><span>ShadeLine · Open-source heatwave planning prototype · MIT License</span><span>Decision-support model only. Follow local emergency authorities during an actual heat emergency.</span></footer>
+</main>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+<div id="printArea"></div>
+<script src="./engine.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

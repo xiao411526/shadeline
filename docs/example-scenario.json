@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "name": "Westbridge synthetic district",
+  "settings": {
+    "hour": 15,
+    "offset": 1,
+    "humidity": 5,
+    "policy": "equity",
+    "generalLimit": 30,
+    "vulnerableLimit": 18,
+    "budget": 6000,
+    "shuttle": false
+  },
+  "preset": "heatwave",
+  "districts": [
+    {
+      "id": "d0",
+      "name": "North Heights",
+      "zh": "北岭",
+      "node": 1,
+      "population": 2600,
+      "vulnerable": 0.28,
+      "shade": 0.3,
+      "island": 0.3
+    },
+    {
+      "id": "d1",
+      "name": "Cedar Park",
+      "zh": "雪松园",
+      "node": 12,
+      "population": 2200,
+      "vulnerable": 0.22,
+      "shade": 0.65,
+      "island": -0.6
+    },
+    {
+      "id": "d2",
+      "name": "West End",
+      "zh": "西城",
+      "node": 18,
+      "population": 3100,
+      "vulnerable": 0.32,
+      "shade": 0.18,
+      "island": 1.2
+    },
+    {
+      "id": "d3",
+      "name": "Old Town",
+      "zh": "老城",
+      "node": 20,
+      "population": 4200,
+      "vulnerable": 0.38,
+      "shade": 0.12,
+      "island": 2
+    },
+    {
+      "id": "d4",
+      "name": "Riverside",
+      "zh": "河滨",
+      "node": 31,
+      "population": 2900,
+      "vulnerable": 0.25,
+      "shade": 0.48,
+      "island": 0.1
+    },
+    {
+      "id": "d5",
+      "name": "Mill District",
+      "zh": "工坊区",
+      "node": 37,
+      "population": 3500,
+      "vulnerable": 0.35,
+      "shade": 0.16,
+      "island": 1.7
+    },
+    {
+      "id": "d6",
+      "name": "South Gardens",
+      "zh": "南园",
+      "node": 48,
+      "population": 2100,
+      "vulnerable": 0.3,
+      "shade": 0.6,
+      "island": -0.5
+    },
+    {
+      "id": "d7",
+      "name": "East Market",
+      "zh": "东市",
+      "node": 14,
+      "population": 3900,
+      "vulnerable": 0.36,
+      "shade": 0.15,
+      "island": 1.9
+    },
+    {
+      "id": "d8",
+      "name": "Maple Hill",
+      "zh": "枫山",
+      "node": 7,
+      "population": 2400,
+      "vulnerable": 0.2,
+      "shade": 0.55,
+      "island": -0.4
+    },
+    {
+      "id": "d9",
+      "name": "Station Quarter",
+      "zh": "车站区",
+      "node": 33,
+      "population": 4600,
+      "vulnerable": 0.29,
+      "shade": 0.2,
+      "island": 1.5
+    },
+    {
+      "id": "d10",
+      "name": "Foundry",
+      "zh": "铸造区",
+      "node": 35,
+      "population": 3300,
+      "vulnerable": 0.33,
+      "shade": 0.1,
+      "island": 2.2
+    },
+    {
+      "id": "d11",
+      "name": "Harbor",
+      "zh": "港湾",
+      "node": 51,
+      "population": 2800,
+      "vulnerable": 0.24,
+      "shade": 0.4,
+      "island": 0.4
+    }
+  ],
+  "centers": [
+    {
+      "id": "c0",
+      "name": "Cedar Library",
+      "zh": "雪松图书馆",
+      "node": 2,
+      "capacity": 150,
+      "open": true,
+      "backup": true,
+      "accessible": true,
+      "kind": "permanent"
+    },
+    {
+      "id": "c1",
+      "name": "West Community Hall",
+      "zh": "西部社区礼堂",
+      "node": 27,
+      "capacity": 130,
+      "open": true,
+      "backup": false,
+      "accessible": true,
+      "kind": "permanent"
+    },
+    {
+      "id": "c2",
+      "name": "Central Civic Center",
+      "zh": "中央市民中心",
+      "node": 13,
+      "capacity": 170,
+      "open": true,
+      "backup": true,
+      "accessible": false,
+      "kind": "permanent"
+    },
+    {
+      "id": "c3",
+      "name": "East Recreation Center",
+      "zh": "东部文体中心",
+      "node": 25,
+      "capacity": 160,
+      "open": true,
+      "backup": false,
+      "accessible": true,
+      "kind": "permanent"
+    },
+    {
+      "id": "c4",
+      "name": "Harbor School",
+      "zh": "港湾学校",
+      "node": 41,
+      "capacity": 120,
+      "open": true,
+      "backup": true,
+      "accessible": true,
+      "kind": "permanent"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "p0",
+      "name": "Old Town cooling tent",
+      "zh": "老城降温帐篷",
+      "node": 21,
+      "capacity": 100,
+      "cost": 2500,
+      "accessible": true
+    },
+    {
+      "id": "p1",
+      "name": "Mill Street clinic annex",
+      "zh": "工坊街医疗附楼",
+      "node": 46,
+      "capacity": 90,
+      "cost": 3000,
+      "accessible": true
+    },
+    {
+      "id": "p2",
+      "name": "Foundry cooling tent",
+      "zh": "铸造区降温帐篷",
+      "node": 44,
+      "capacity": 110,
+      "cost": 2800,
+      "accessible": true
+    },
+    {
+      "id": "p3",
+      "name": "Station cooling tent",
+      "zh": "车站降温帐篷",
+      "node": 24,
+      "capacity": 120,
+      "cost": 3500,
+      "accessible": true
+    },
+    {
+      "id": "p4",
+      "name": "North Heights church",
+      "zh": "北岭教堂",
+      "node": 0,
+      "capacity": 70,
+      "cost": 1500,
+      "accessible": true
+    },
+    {
+      "id": "p5",
+      "name": "East Market shelter",
+      "zh": "东市避暑点",
+      "node": 5,
+      "capacity": 85,
+      "cost": 2000,
+      "accessible": true
+    }
+  ],
+  "deployed": [],
+  "closedEdges": []
+}

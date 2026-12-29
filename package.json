@@ -1,0 +1,11 @@
+{
+  "name": "shadeline",
+  "version": "1.0.0",
+  "description": "Offline-first community heatwave response planner",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/engine.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
