@@ -1,5 +1,7 @@
 # ShadeLine
 
+**Live demo:** https://shadeline.rock-xiao8888.workers.dev/
+
 **Get people to cool places. Before the heat peaks.**
 
 ShadeLine is an offline-first heatwave response planner for community organizations and local responders. It combines an interactive district map, hourly heat simulation, capacity-constrained allocation, disruption scenarios, and a budget optimizer for temporary cooling centers.
